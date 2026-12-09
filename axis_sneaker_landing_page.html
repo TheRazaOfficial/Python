@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0b0b0b" />
+<title>AXIS — Move Different</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0b;--panel:#141414;--panel2:#1b1b1b;--text:#f4f2ed;--muted:#92918d;--orange:#ff5a1f;--line:#292929;--display:"Barlow Condensed",Impact,sans-serif;--body:"DM Sans",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);overflow-x:hidden}a{color:inherit;text-decoration:none}button,input{font:inherit}.wrap{width:min(1160px,calc(100% - 48px));margin:auto}.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.logo{font:900 32px var(--display);letter-spacing:1.5px}.logo span{color:var(--orange)}.nav{display:flex;gap:34px;color:#c7c5c0;font-size:12px;text-transform:uppercase;letter-spacing:1.5px}.nav a:hover{color:var(--orange)}.nav-cta{border:1px solid #555;padding:12px 17px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase}.nav-cta:hover{background:var(--orange);border-color:var(--orange);color:#111}
+.hero{min-height:690px;display:grid;place-items:center;text-align:center;position:relative;padding:90px 0 72px;isolation:isolate}.hero:before{content:"";position:absolute;width:min(720px,85vw);height:min(500px,70vw);background:radial-gradient(ellipse,rgba(255,90,31,.17),transparent 67%);z-index:-1;top:115px}.eyebrow{color:var(--orange);font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase}.hero h1{font:900 clamp(76px,13vw,164px)/.78 var(--display);letter-spacing:-3px;margin:22px 0 0;text-transform:uppercase}.hero h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px #eee}.hero-shoe{width:min(590px,78vw);height:290px;object-fit:contain;filter:drop-shadow(0 32px 26px #000);margin:-2px auto -5px;transform:rotate(-12deg);animation:float 5s ease-in-out infinite}.hero-copy{max-width:450px;margin:0 auto;color:var(--muted);font-size:14px;line-height:1.8}.hero-actions{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:25px}.price{font-weight:700;font-size:14px}.price small{display:block;color:var(--muted);font-size:9px;font-weight:500;letter-spacing:1.5px;margin-bottom:4px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:22px;background:var(--orange);color:#111;padding:16px 22px;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;transition:.25s}.btn:hover{transform:translateY(-3px);background:#ff7646}.btn .arrow{font-size:18px;line-height:10px}.scroll-note{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:2px;color:#666;text-transform:uppercase}
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:16px 0;color:#777;font:700 17px var(--display);letter-spacing:2px;white-space:nowrap}.marquee-track{display:flex;gap:38px;width:max-content;animation:marquee 28s linear infinite}.marquee b{color:var(--orange);font-weight:700}
+.section{padding:110px 0}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:38px;gap:24px}.kicker{font-size:10px;color:var(--orange);letter-spacing:2.5px;text-transform:uppercase;font-weight:700}.section h2{font:900 clamp(48px,7vw,82px)/.88 var(--display);text-transform:uppercase;margin:13px 0 0;letter-spacing:-1px}.section-intro{max-width:270px;color:var(--muted);font-size:12px;line-height:1.8}.products{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.product{background:var(--panel);position:relative;overflow:hidden;min-height:410px;padding:25px;transition:background .3s}.product:hover{background:#1a1a1a}.product-image{height:280px;width:100%;object-fit:contain;transition:transform .5s;filter:drop-shadow(0 22px 18px #0008)}.product:hover .product-image{transform:scale(1.06) rotate(-5deg)}.product-tag{position:absolute;top:22px;left:22px;color:var(--orange);font-size:9px;letter-spacing:1.5px;font-weight:700}.product-no{position:absolute;top:20px;right:22px;color:#555;font:700 22px var(--display)}.product-info{display:flex;justify-content:space-between;align-items:end;border-top:1px solid var(--line);padding-top:18px}.product-info h3{font:800 28px var(--display);margin:0;text-transform:uppercase}.product-info p{margin:4px 0 0;color:var(--muted);font-size:10px;letter-spacing:1px}.product-price{font-weight:700;font-size:13px}.product-price span{display:block;text-align:right;color:var(--muted);font-size:9px;font-weight:400;margin-top:5px}
+.tech{background:#111;border-block:1px solid var(--line)}.tech-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:start}.tech-sticky{position:sticky;top:80px}.tech-sticky p{color:var(--muted);font-size:13px;line-height:1.9;max-width:330px;margin:25px 0}.tech-list{border-top:1px solid var(--line)}.tech-item{display:grid;grid-template-columns:52px 1fr;gap:22px;padding:27px 0;border-bottom:1px solid var(--line)}.tech-num{font:800 24px var(--display);color:var(--orange)}.tech-item h3{font:800 30px var(--display);text-transform:uppercase;margin:0 0 8px}.tech-item p{color:var(--muted);font-size:12px;line-height:1.8;margin:0;max-width:390px}
+.signup{padding:100px 0}.signup-card{position:relative;overflow:hidden;background:var(--orange);color:#111;padding:clamp(30px,6vw,68px);display:grid;grid-template-columns:1fr .8fr;gap:40px;align-items:center}.signup-card:after{content:"AX";position:absolute;right:5%;bottom:-105px;font:900 290px var(--display);color:#111;opacity:.07;pointer-events:none}.signup h2{font:900 clamp(50px,7vw,82px)/.84 var(--display);text-transform:uppercase;margin:12px 0}.signup p{font-size:12px;line-height:1.8;max-width:330px;margin:18px 0 0;color:#382016}.signup-form{position:relative;z-index:1;display:flex;border-bottom:1px solid #111;padding-bottom:10px}.signup-form input{background:transparent;border:0;outline:0;min-width:0;flex:1;color:#111;font-size:12px;padding:12px 0}.signup-form input::placeholder{color:#57301f}.signup-form button{background:#111;color:#fff;border:0;padding:0 17px;font-size:10px;letter-spacing:1px;font-weight:700;text-transform:uppercase;cursor:pointer}.form-note{font-size:10px;color:#57301f;margin-top:12px;min-height:14px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:#777;font-size:10px;letter-spacing:1px}.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px}.footer-links{display:flex;gap:22px;text-transform:uppercase}.footer-links a:hover{color:var(--orange)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:translateY(0)}@keyframes float{0%,100%{transform:translateY(0) rotate(-12deg)}50%{transform:translateY(-13px) rotate(-9deg)}}@keyframes marquee{to{transform:translateX(-50%)}}
+@media(max-width:700px){.wrap{width:min(100% - 32px,560px)}.topbar{height:66px}.nav{gap:14px}.nav a:not(:last-child){display:none}.nav-cta{padding:10px 12px}.hero{min-height:620px;padding:80px 0 70px}.hero h1{font-size:clamp(70px,19vw,118px)}.hero-shoe{height:230px;width:95vw;margin:10px auto 0}.hero-copy{font-size:12px;max-width:310px}.section{padding:76px 0}.section-head{display:block}.section-intro{margin-top:18px}.products{grid-template-columns:1fr}.product{min-height:380px}.product-image{height:260px}.tech-layout{grid-template-columns:1fr;gap:35px}.tech-sticky{position:static}.signup{padding:70px 0}.signup-card{grid-template-columns:1fr;gap:25px}.footer-inner{align-items:flex-start;flex-direction:column}.footer-links{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="wrap topbar">
+  <a class="logo" href="#" aria-label="AXIS home">AXIS<span>.</span></a>
+  <nav class="nav" aria-label="Main navigation"><a href="#collection">Collection</a><a href="#technology">Technology</a><a href="#community">Community</a></nav>
+  <a class="nav-cta" href="#collection">Shop the drop ↗</a>
+</header>
+
+<main>
+<section class="hero wrap">
+  <div>
+    <div class="eyebrow">Engineered for the in-between</div>
+    <h1>Move <span>different.</span></h1>
+    <img class="hero-shoe" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1200&q=90" alt="Sculptural red performance sneaker" />
+    <p class="hero-copy">Built for the long way home, the first train, and every turn you didn't plan. Meet the next direction in everyday movement.</p>
+    <div class="hero-actions"><div class="price"><small>THE AX-01 / FIRST DROP</small>$140 USD</div><a class="btn" href="#collection">Explore the drop <span class="arrow">↗</span></a></div>
+  </div>
+  <div class="scroll-note">Scroll to find your axis ↓</div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track">
+  <span>BUILT TO MOVE</span><b>✳</b><span>NO FIXED DIRECTION</span><b>✳</b><span>FIND YOUR AXIS</span><b>✳</b><span>BUILT TO MOVE</span><b>✳</b><span>NO FIXED DIRECTION</span><b>✳</b><span>FIND YOUR AXIS</span><b>✳</b>
+</div></div>
+
+<section class="section wrap" id="collection">
+  <div class="section-head reveal"><div><div class="kicker">01 / The collection</div><h2>Choose your<br>own direction.</h2></div><p class="section-intro">Two silhouettes. One mindset. Designed to take the everyday somewhere else.</p></div>
+  <div class="products">
+    <article class="product reveal"><span class="product-tag">BESTSELLER</span><span class="product-no">01</span><img class="product-image" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1000&q=85" alt="AX-01 red sneaker" /><div class="product-info"><div><h3>AX-01 / Rush</h3><p>ENERGY RED · ALL DAY</p></div><div class="product-price">$140<span>Explore ↗</span></div></div></article>
+    <article class="product reveal"><span class="product-tag">NEW COLORWAY</span><span class="product-no">02</span><img class="product-image" src="https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=1000&q=85" alt="AX-02 neutral sneaker" /><div class="product-info"><div><h3>AX-02 / Drift</h3><p>STONE / INK · EVERYWHERE</p></div><div class="product-price">$155<span>Explore ↗</span></div></div></article>
+  </div>
+</section>
+
+<section class="section tech" id="technology">
+  <div class="wrap tech-layout">
+    <div class="tech-sticky reveal"><div class="kicker">02 / The details</div><h2>Less noise.<br>More motion.</h2><p>Every line has a reason. Every layer earns its place. We focus on the details you feel, not the ones you have to think about.</p><a class="btn" href="#community">Get on the list <span class="arrow">↗</span></a></div>
+    <div class="tech-list">
+      <article class="tech-item reveal"><div class="tech-num">01</div><div><h3>Responsive core</h3><p>A cushioned foundation designed to feel supportive through daily miles and spontaneous detours.</p></div></article>
+      <article class="tech-item reveal"><div class="tech-num">02</div><div><h3>Lightweight build</h3><p>Purposeful materials keep the profile streamlined without making your day feel weighed down.</p></div></article>
+      <article class="tech-item reveal"><div class="tech-num">03</div><div><h3>All-angle grip</h3><p>A considered outsole pattern gives you dependable traction across the changing surfaces of city life.</p></div></article>
+      <article class="tech-item reveal"><div class="tech-num">04</div><div><h3>Made to repeat</h3><p>Versatile lines and a durable finish make these the pair you reach for, again and again.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="signup wrap" id="community">
+  <div class="signup-card reveal"><div><div class="kicker" style="color:#111">03 / Stay in motion</div><h2>First in.<br>Never still.</h2><p>Get first access to new drops, limited colorways, and things we're working on. No noise. Just AXIS.</p></div>
+    <div><form class="signup-form" id="signupForm"><input id="email" type="email" placeholder="Your email address" aria-label="Your email address" required><button type="submit">Join AXIS ↗</button></form><div class="form-note" id="formNote" aria-live="polite">By joining, you agree to receive occasional AXIS updates.</div></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap footer-inner"><a class="logo" href="#">AXIS<span>.</span></a><span>© 2026 AXIS STUDIO. KEEP MOVING.</span><div class="footer-links"><a href="#collection">Instagram</a><a href="#technology">Our approach</a><a href="#community">Contact</a></div></div></footer>
+<script>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+  });
+}, {threshold: 0.12});
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+document.getElementById('signupForm').addEventListener('submit', event => {
+  event.preventDefault();
+  const email = document.getElementById('email');
+  document.getElementById('formNote').textContent = `You're on the list — thanks for joining AXIS.`;
+  email.value = '';
+});
+</script>
+</body>
+</html>
